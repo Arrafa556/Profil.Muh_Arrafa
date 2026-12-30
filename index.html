@@ -2,164 +2,98 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<p>Eduherst</P>
-<title>Rawat Bumi Dan Halaman Lingkungan Hidup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduherst | Rawat Bumi dan Lingkungan Hidup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-  --bg: #75e040;
-  --surface: #ffffff;
-  --ink: #14261f;
-  --muted: #4c6157;
-  --line: #d3ded3;
-  --moss: #2d6a4f;
-  --leaf: #7fb069;
-  --water: #3b8ea5;
-  --sky: #d9ecee;
-  --sun: #f2b84b;
-  --hill-1: #a9d18e;
-  --hill-2: #6fae75;
-  --hill-3: #2d6a4f;
-  --head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: light;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1a15; --surface: #16251e; --ink: #e8f0e9; --muted: #9db3a6;
-    --line: #2a3d33; --moss: #7fb069; --leaf: #7fb069; --water: #6cc0d6;
-    --sky: #14313a; --sun: #f2b84b;
-    --hill-1: #2f5a40; --hill-2: #23463a; --hill-3: #17332a;
-    color-scheme: dark;
+    --bg: #f1f8ee; --surface: #ffffff; --ink: #14261f; --muted: #4c6157;
+    --line: #d3ded3; --moss: #2d6a4f; --water: #3b8ea5; --sky: #d9ecee;
+    --sun: #f2b84b; --hill-1: #a9d18e; --hill-2: #6fae75; --hill-3: #2d6a4f;
+    --tombol-teks: #ffffff;
+    --head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Public Sans", system-ui, "Segoe UI", sans-serif;
+    color-scheme: light;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1a15; --surface: #16251e; --ink: #e8f0e9; --muted: #9db3a6;
-  --line: #2a3d33; --moss: #7fb069; --leaf: #7fb069; --water: #6cc0d6;
-  --sky: #14313a; --sun: #f2b84b;
-  --hill-1: #2f5a40; --hill-2: #23463a; --hill-3: #17332a;
-  color-scheme: dark;
-}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a15; --surface: #16251e; --ink: #e8f0e9; --muted: #9db3a6;
+      --line: #2a3d33; --moss: #7fb069; --water: #6cc0d6; --sky: #14313a;
+      --hill-1: #2f5a40; --hill-2: #23463a; --hill-3: #17332a;
+      --tombol-teks: #0f1a15;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--body); }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--water); outline-offset: 3px; }
+  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
 
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-p { margin: 0; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.25rem 0; }
+  .brand { font-family: var(--head); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+  .nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .nav ul a:hover { color: var(--ink); }
 
-.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  .hero { padding-top: 3rem; }
+  .hero h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); max-width: 18ch; }
+  .lead { margin-top: 1.5rem; max-width: 52ch; color: var(--muted); font-size: 1.2rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .btn { padding: 0.8rem 1.4rem; border: 2px solid var(--moss); border-radius: 0.5rem; font-weight: 500; text-decoration: none; }
+  .btn.utama { background: var(--moss); color: var(--tombol-teks); }
 
-/* Navigasi */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; flex-wrap: wrap; }
-.brand { font-family: var(--head); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
-.nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-.nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; }
-.nav ul a:hover { color: var(--ink); }
+  .lanskap { position: relative; height: clamp(200px, 32vw, 340px); margin-top: 3rem; overflow: hidden; background: var(--sky); }
+  .matahari { position: absolute; width: clamp(70px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); top: 14%; right: 14%; }
+  .bukit, .sungai { position: absolute; bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .b1 { height: 70%; left: -30%; width: 90%; background: var(--hill-1); }
+  .b2 { height: 58%; left: 20%; width: 100%; background: var(--hill-2); }
+  .b3 { height: 38%; left: -15%; width: 130%; background: var(--hill-3); }
+  .sungai { left: 38%; width: 14%; height: 36%; background: var(--water); }
 
-/* Hero */
-.hero { padding: 3rem 0 0; }
-.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; max-width: 14ch; }
-.hero p.lead { margin-top: 1.5rem; max-width: 52ch; color: var(--muted); font-size: 1.2rem; }
-.btns { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
-.btn {
-  display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.5rem;
-  font-weight: 500; text-decoration: none; border: 2px solid var(--moss);
-}
-.btn.utama { background: var(--moss); color: #fff; }
-.btn.sekunder { color: var(--ink); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .btn.utama { color: #0f1a15; }
-}
-:root[data-theme="dark"] .btn.utama { color: #0f1a15; }
+  section { padding: 4.5rem 0; }
+  .judul { font-size: clamp(1.75rem, 4vw, 2.75rem); max-width: 20ch; }
+  .pengantar { margin-top: 1rem; max-width: 56ch; color: var(--muted); }
 
-/* Lanskap CSS murni */
-.lanskap {
-  position: relative; height: clamp(200px, 32vw, 340px);
-  margin-top: 3rem; overflow: hidden; background: var(--sky);
-}
-.matahari {
-  position: absolute; width: clamp(70px, 12vw, 120px); aspect-ratio: 1;
-  border-radius: 50%; background: var(--sun); top: 14%; right: 14%;
-}
-.bukit { position: absolute; left: -10%; width: 120%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-.bukit.b1 { height: 70%; bottom: 0; background: var(--hill-1); left: -30%; width: 90%; }
-.bukit.b2 { height: 58%; bottom: 0; background: var(--hill-2); left: 20%; width: 100%; }
-.bukit.b3 { height: 38%; bottom: 0; background: var(--hill-3); left: -15%; width: 130%; }
-.sungai {
-  position: absolute; bottom: 0; left: 38%; width: 14%; height: 36%;
-  background: var(--water); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: 0.9;
-}
+  .grid-tentang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 24rem)); gap: 1.5rem; margin-top: 2rem; }
+  .tentang { background: var(--surface); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
+  .gambar img { display: block; width: 100%; height: 14rem; object-fit: contain; padding: 1rem; }
+  .isi { padding: 1.25rem; }
+  .label { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+  .label li { border: 1px solid var(--line); border-radius: 1rem; padding: 0.1rem 0.75rem; }
 
-/* Section umum */
-section { padding: 4.5rem 0; }
-.judul { font-size: clamp(1.75rem, 4vw, 2.75rem); max-width: 20ch; }
-.pengantar { margin-top: 1rem; max-width: 56ch; color: var(--muted); }
+  #gabung { background: var(--surface); border-top: 1px solid var(--line); }
+  #gabung p { margin-top: 1rem; max-width: 40rem; color: var(--muted); }
 
-/* Kondisi */
-.kondisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
-.kondisi h3 { font-size: 1.35rem; padding-top: 1rem; border-top: 4px solid var(--water); }
-.kondisi article:nth-child(1) h3 { border-color: var(--leaf); }
-.kondisi article:nth-child(3) h3 { border-color: var(--sun); }
-.kondisi p { margin-top: 0.6rem; color: var(--muted); max-width: 40ch; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
 
-/* Aksi */
-.aksi { background: var(--surface); border-block: 1px solid var(--line); }
-.cek { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; max-width: 44rem; }
-.cek label { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-.cek input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; accent-color: var(--moss); flex: none; }
-.cek strong { display: block; font-family: var(--head); font-size: 1.15rem; }
-.cek span { color: var(--muted); }
-.cek input:checked + div { opacity: 0.55; }
-.cek input:checked + div strong { text-decoration: line-through; text-decoration-thickness: 2px; }
-
-/* Kontak */
-.ajakan { display: grid; gap: 1.5rem; max-width: 40rem; }
-.ajakan p { color: var(--muted); }
-
-footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
-
-@media (max-width: 40rem) {
-  .nav ul { gap: 1rem; }
-  section { padding: 3.25rem 0; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
-</html>
+</head>
 <body>
 
-  <header class="wrap">
+<header class="wrap">
   <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="#atas">Rawat Bumi Dan Lingkungan</a>
+    <a class="brand" href="#atas">Rawat Bumi dan Lingkungan</a>
     <ul>
-      <li><a href="#kondisi">Kondisi</a></li>
-      <li><a href="#aksi">Aksi</a></li>
-      <li><a href="#gabung">Cara</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#gabung">Gabung</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="atas">
   <div class="hero wrap">
-    <h1>bumi dan Lignkungan butuh banyak orang yang mulai, bukan cari yang sempurna.</h1>
-    <p class="lead">Bergerak Untuk Menyelamatkan lingkungan Dan Bumi , komunitas, atau proyek lingkungan. Bergerak Untuk Hidup Sehat.</p>
+    <h1>Bumi butuh banyak orang yang mau mulai, bukan yang sempurna.</h1>
+    <p class="lead">Bergerak bersama menyelamatkan lingkungan dan bumi, demi hidup yang lebih sehat.</p>
     <div class="btns">
-      <a class="btn utama" href="#aksi">Mulai Dari Hal kecil</a>
-      <a class="btn sekunder" href="#kondisi">Lihat kondisinya</a>
+      <a class="btn utama" href="#gabung">Mulai dari Hal Kecil</a>
+      <a class="btn" href="#tentang">Tentang Kami</a>
     </div>
   </div>
 
@@ -171,36 +105,31 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-t
     <div class="sungai"></div>
   </div>
 
-  <section class="bagian" id="projects">
-        <div class="bungkus">
-          <h2>Tentang</h2>
-          <p class="pengantar-bagian">Tentang Eduherst Dan Program Nya.</p>
-        
-          <div class="grid-Tentang">
-            <article class=Tentang">
-              <div class="gambar">
-                <span class="pengganti">Tangkapan layar belum ditambahkan</span>
-                <img
-                  src="gambar eduherst/Eduherst logo.png"
-                  alt="Logo.eduherst"
-                />
-              </div>
-              <div class="isi">
-                <h3>Eduherst Grub</h3>
-                <p>Menjaga lingkungan dan peduli lingkungan .</p>
-                <ul class="label">
-                  <li>pelindung</li>
-                  <li>Peduli</li>
-                  <li>pemikiran</li>
-                </ul>
-              </div>
-            </article>
-
+  <section id="tentang">
+    <div class="wrap">
+      <h2 class="judul">Tentang Eduherst</h2>
+      <p class="pengantar">Eduherst adalah komunitas yang peduli terhadap lingkungan hidup dan bumi. Kami mengajak masyarakat untuk ikut serta dalam kegiatan bersih-bersih lingkungan, edukasi tentang pentingnya menjaga bumi, dan berbagai program lainnya.</p>
+      <div class="grid-tentang">
+        <div class="tentang">
+          <div class="gambar"><img src="https://arrafa556.github.io/login.eduherst/assets/images/eduh.png" alt="Ilustrasi Eduherst"></div>
+          <div class="isi">
+            <h3>Program Eduherst</h3>
+            <p>Kami menyediakan berbagai program edukasi dan kegiatan bersih-bersih lingkungan yang dapat diikuti oleh masyarakat umum.</p>
+            <ul class="label">
+              <li>Bersih-Bersih Lingkungan</li>
+              <li>Edukasi Lingkungan</li>
+              <li>Workshop Daur Ulang</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="gabung">
-    <div class="wrap ajakan">
+    <div class="wrap">
       <h2 class="judul">Gabung kegiatan bersih-bersih berikutnya</h2>
-      <p>Sehat pilihan Terbaik, Sehat,peduli,menyayangi ,dan Melihat Program Eduherst. Lingkungan bersih tubuh pun ikut bersih.</p>
+      <p>Sehat adalah pilihan terbaik. Lingkungan bersih, tubuh pun ikut sehat.</p>
       <div class="btns">
         <a class="btn utama" href="https://arrafa556.github.io/login.eduherst/dashboard.html">Program Eduherst</a>
       </div>
@@ -209,10 +138,11 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-t
 </main>
 
 <footer>
-  <div class="wrap">Rawat Diri , Lingkungan dan  Bumi. Eduherst2026 .</div>
-  <p>Salam -Muhammad Arrafa</p>
+  <div class="wrap">
+    <p>Rawat diri, lingkungan, dan bumi. Eduherst 2026.</p>
+    <p>Salam, Muhammad Arrafa</p>
+  </div>
 </footer>
 
 </body>
 </html>
-
